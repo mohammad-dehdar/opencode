@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* ── Radius ───────────────────────────── */
+  --radius-sm:  calc(var(--radius) - 4px);
+  --radius-md:  calc(var(--radius) - 2px);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) + 4px);
+
+  /* ── Semantic color aliases ───────────── */
+  --color-background:         var(--background);
+  --color-background-subtle:  var(--background-subtle);
+  --color-foreground:         var(--foreground);
+  --color-foreground-muted:   var(--foreground-muted);
+  --color-surface:            var(--surface);
+  --color-surface-hover:      var(--surface-hover);
+  --color-border:             var(--border);
+  --color-border-subtle:      var(--border-subtle);
+  --color-accent:             var(--accent);
+  --color-accent-hover:       var(--accent-hover);
+  --color-accent-foreground:  var(--accent-foreground);
+  --color-danger:             var(--danger);
+  --color-danger-foreground:  var(--danger-foreground);
+  --color-success:            var(--success);
+  --color-ring:               var(--ring);
+
+  /* ── shadcn aliases ──────────────────── */
+  --color-primary:            var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-secondary:          var(--background-subtle);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted:              var(--background-subtle);
+  --color-muted-foreground:   var(--foreground-muted);
+  --color-card:               var(--surface);
+  --color-card-foreground:    var(--foreground);
+  --color-popover:            var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-destructive:        var(--danger);
+  --color-destructive-foreground: var(--danger-foreground);
+  --color-input:              var(--border);
+}
+
+/* ── Light mode ─────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+
+  --background:         oklch(0.98 0.002 247);
+  --background-subtle:  oklch(0.94 0.003 247);
+  --foreground:         oklch(0.12 0.004 247);
+  --foreground-muted:   oklch(0.50 0.010 247);
+
+  --surface:            oklch(1.00 0 0);
+  --surface-hover:      oklch(0.96 0.002 247);
+  --border:             oklch(0.88 0.004 247);
+  --border-subtle:      oklch(0.93 0.003 247);
+
+  --accent:             oklch(0.55 0.20 258);
+  --accent-hover:       oklch(0.48 0.19 258);
+  --accent-foreground:  oklch(1.00 0 0);
+
+  --danger:             oklch(0.55 0.21 25);
+  --danger-foreground:  oklch(1.00 0 0);
+
+  --success:            oklch(0.58 0.19 145);
+
+  --ring:               oklch(0.55 0.20 258);
+}
+
+/* ── Dark mode (default) ────────────────────── */
+.dark {
+  --background:         oklch(0.13 0.004 247);
+  --background-subtle:  oklch(0.17 0.005 247);
+  --foreground:         oklch(0.95 0.002 247);
+  --foreground-muted:   oklch(0.55 0.008 247);
+
+  --surface:            oklch(0.17 0.005 247);
+  --surface-hover:      oklch(0.21 0.006 247);
+  --border:             oklch(0.26 0.006 247);
+  --border-subtle:      oklch(0.22 0.005 247);
+
+  --accent:             oklch(0.62 0.20 258);
+  --accent-hover:       oklch(0.70 0.18 258);
+  --accent-foreground:  oklch(1.00 0 0);
+
+  --danger:             oklch(0.65 0.19 25);
+  --danger-foreground:  oklch(1.00 0 0);
+
+  --success:            oklch(0.68 0.17 145);
+
+  --ring:               oklch(0.62 0.20 258);
+}
+
+/* ── Base styles ────────────────────────────── */
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
